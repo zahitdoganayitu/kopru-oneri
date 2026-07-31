@@ -1,0 +1,115 @@
+[
+  {
+    "id": "G01",
+    "source": { "title": "The Lord of the Rings", "medium": "book" },
+    "targetMedium": "film",
+    "must_include": ["Fellowship", "Lord of the Rings"],
+    "match_types_any": ["adaptation"],
+    "must_not_include_patterns": ["(?i)Shrek"],
+    "critical": true
+  },
+  {
+    "id": "G02",
+    "source": { "title": "Blade Runner", "medium": "film" },
+    "targetMedium": "book",
+    "must_include": ["Do Androids Dream"],
+    "match_types_any": ["adaptation"],
+    "must_not_include_patterns": ["(?i)Dune"],
+    "critical": true
+  },
+  {
+    "id": "G03",
+    "source": { "title": "The Witcher", "medium": "book" },
+    "targetMedium": "series",
+    "must_include": ["Witcher"],
+    "match_types_any": ["adaptation", "same_universe"],
+    "must_not_include_patterns": ["(?i)Game of Thrones"],
+    "critical": true
+  },
+  {
+    "id": "G04",
+    "source": { "title": "Pride and Prejudice", "medium": "book" },
+    "targetMedium": "film",
+    "must_include": ["Pride and Prejudice"],
+    "match_types_any": ["adaptation"],
+    "must_not_include_patterns": ["(?i)Twilight"],
+    "critical": true
+  },
+  {
+    "id": "G05",
+    "source": { "title": "Cowboy Bebop", "medium": "series" },
+    "targetMedium": "film",
+    "must_include": ["Cowboy Bebop"],
+    "match_types_any": ["adaptation", "same_universe"],
+    "must_not_include_patterns": ["(?i)Naruto"],
+    "critical": true
+  },
+  {
+    "id": "G06",
+    "source": { "title": "Arrival", "medium": "film" },
+    "targetMedium": "book",
+    "must_include": ["Story of Your Life"],
+    "match_types_any": ["adaptation"],
+    "must_not_include_patterns": ["(?i)Interstellar"],
+    "critical": true
+  },
+  {
+    "id": "G07",
+    "source": { "title": "The Last of Us", "medium": "book" },
+    "targetMedium": "series",
+    "must_include": ["Last of Us"],
+    "match_types_any": ["adaptation"],
+    "must_not_include_patterns": ["(?i)Walking Dead"],
+    "critical": true
+  },
+  {
+    "id": "G08",
+    "source": { "title": "Dune", "medium": "book" },
+    "targetMedium": "film",
+    "must_include": ["Dune"],
+    "match_types_any": ["adaptation"],
+    "must_not_include_patterns": ["(?i)Star Wars"],
+    "critical": true
+  },
+  {
+    "id": "G09",
+    "source": { "title": "Fight Club", "medium": "film" },
+    "targetMedium": "book",
+    "must_include": ["Fight Club"],
+    "match_types_any": ["adaptation"],
+    "must_not_include_patterns": ["(?i)American Psycho"],
+    "critical": true
+  },
+  {
+    "id": "G10",
+    "source": { "title": "Spirited Away", "medium": "film" },
+    "targetMedium": "book",
+    "must_include": [],
+    "match_types_any": [
+      "thematic_sibling",
+      "tonal_sibling",
+      "same_creator",
+      "worldbuilding_kin"
+    ],
+    "must_not_include_patterns": ["(?i)Naruto", "(?i)One Piece"],
+    "critical": false
+  },
+  {
+    "id": "G11",
+    "source": { "title": "Unknown Gibberish XYZ123", "medium": "film" },
+    "targetMedium": "book",
+    "must_include": [],
+    "match_types_any": [],
+    "must_not_include_patterns": [],
+    "critical": true
+  },
+  {
+    "id": "G12",
+    "source": { "title": "The Hunger Games", "medium": "book" },
+    "targetMedium": "film",
+    "must_include": ["Hunger Games"],
+    "match_types_any": ["adaptation"],
+    "must_not_include_patterns": ["(?i)Divergent", "(?i)Twilight"],
+    "critical": true
+  }
+]

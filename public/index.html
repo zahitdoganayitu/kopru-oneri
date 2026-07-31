@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1e3a32" />
+    <meta name="description" content="Beğendiğin kitap, film veya diziden aynı dünyaya yakın öneriler." />
+    <title>Köprü — çapraz medya öneri</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;550;650&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <main class="shell">
+      <header class="brand">
+        <p class="brand-name">Köprü</p>
+        <h1 class="lede">Beğendiğinden aynı dünyaya geç</h1>
+        <p class="sub">Kitap, film, dizi — ton, evren veya yaratıcı bağıyla. Anahtar gerekmez.</p>
+      </header>
+
+      <section class="panel" aria-label="Öneri formu">
+        <label class="field">
+          <span class="label">Beğendiğin şey</span>
+          <input
+            id="title"
+            type="text"
+            autocomplete="off"
+            placeholder="örn. Black Mirror"
+            enterkeyhint="search"
+          />
+        </label>
+
+        <fieldset class="chips" id="sourceMedium">
+          <legend class="label">Türü</legend>
+          <label class="chip"><input type="radio" name="sourceMedium" value="book" /> Kitap</label>
+          <label class="chip"><input type="radio" name="sourceMedium" value="film" checked /> Film</label>
+          <label class="chip"><input type="radio" name="sourceMedium" value="series" /> Dizi</label>
+        </fieldset>
+
+        <fieldset class="chips" id="targetMedium">
+          <legend class="label">Ne önerilsin</legend>
+          <label class="chip"><input type="radio" name="targetMedium" value="book" /> Kitap</label>
+          <label class="chip"><input type="radio" name="targetMedium" value="film" checked /> Film</label>
+          <label class="chip"><input type="radio" name="targetMedium" value="series" /> Dizi</label>
+        </fieldset>
+
+        <ul id="suggestions" class="suggestions" hidden></ul>
+
+        <button type="button" id="go" class="cta">Öneri getir</button>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <section id="results" class="results" aria-label="Öneriler"></section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

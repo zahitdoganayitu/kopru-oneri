@@ -1,0 +1,3 @@
+# Optional — app works with ZERO keys (curated + Open Library + Wikidata).
+# Free TMDB key only improves film/TV search & similar titles.
+TMDB_API_KEY=
