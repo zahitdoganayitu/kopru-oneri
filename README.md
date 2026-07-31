@@ -2,9 +2,12 @@
 
 Beğendiğin kitap / film / diziden aynı dünyaya, tona veya yaratıcıya yakın öneriler.
 
-**Tamamen ücretsiz.** Ücretli LLM yok. Anahtar zorunlu değil.
+**Canlı:** https://capraz-oneri.doganaym22.workers.dev  
+**Kod:** https://github.com/zahitdoganayitu/kopru-oneri
 
-## Kurulum
+**Tamamen ücretsiz.** Ücretli LLM yok. Anahtar zorunlu değil (TMDB isteğe bağlı, ücretsiz).
+
+## Kurulum (yerel)
 
 ```bash
 npm install
@@ -27,10 +30,8 @@ cp .dev.vars.example .dev.vars
 # TMDB_API_KEY=...
 ```
 
-Para yok; sadece ücretsiz hesap.
-
 ```bash
-npx wrangler secret put TMDB_API_KEY   # sadece deploy ediyorsan
+npx wrangler secret put TMDB_API_KEY
 npm run deploy
 ```
 
