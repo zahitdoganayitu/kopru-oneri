@@ -299,16 +299,17 @@ const ADAPTATIONS = [
     medium: 'series',
     links: [
       L('Better Call Saul', 'series', 'same_universe', 'Aynı Albuquerque; Saul’un yolu geriye doğru açılıyor.'),
+      L('El Camino: A Breaking Bad Movie', 'film', 'same_universe', 'Jesse’nin kaçışı; dizi kapandıktan sonra bir nefes.'),
       L('Ozark', 'series', 'thematic_sibling', 'Aile, suç ve yavaş zehirlenme — benzer gerilim.'),
       L('No Country for Old Men', 'book', 'tonal_sibling', 'Kader, şiddet ve ahlaki boşluk; soğuk bir Amerika.'),
     ],
   },
   {
-    titles: ['Stranger Things'],
+    titles: ['Stranger Things', 'Tuhaf İşler'],
     medium: 'series',
     links: [
       L('IT', 'book', 'thematic_sibling', 'Küçük kasaba, çocuklar ve alttan gelen korku.'),
-      L('The Goonies', 'film', 'tonal_sibling', '80’ler macerası; dostluk ve tuhaf kapılar.'),
+      L('Super 8', 'film', 'tonal_sibling', '80’ler, bisiklet, gizli kayıt — Spielberg kokusu.'),
       L('Dark', 'series', 'structure_sibling', 'Zaman düğümü, kasaba sırları; daha karanlık bir labirent.'),
     ],
   },
@@ -325,6 +326,7 @@ const ADAPTATIONS = [
     titles: ['1984', 'Nineteen Eighty-Four', 'Bin Dokuz Yüz Seksen Dört'],
     medium: 'book',
     links: [
+      L('Fahrenheit 451', 'book', 'utopia_dystopia_adjacent', 'Kitaplar yanıyor; düşünce yine yasak.'),
       L('Brave New World', 'book', 'utopia_dystopia_adjacent', 'Başka bir distopya; kontrolün tatlı yüzü.'),
       L("The Handmaid's Tale", 'series', 'utopia_dystopia_adjacent', 'Beden, dil ve iktidar; yakın bir korku.'),
       L('Brazil', 'film', 'tonal_sibling', 'Bürokratik kabus; absürt ve boğucu.'),
@@ -344,7 +346,7 @@ const ADAPTATIONS = [
     medium: 'film',
     links: [
       L('Snowpiercer', 'film', 'same_creator', 'Bong Joon-ho yine; sınıf, kapalı sistem, isyan.'),
-      L('The Platform', 'film', 'thematic_sibling', 'Dikey cehennem; kim yukarıda, kim aşağıda.'),
+      L('Burning', 'film', 'tonal_sibling', 'Kore gerilimi; zenginle yoksulun sessiz çarpışması.'),
       L('Squid Game', 'series', 'thematic_sibling', 'Yoksulluk, oyun ve acımasız merdiven.'),
     ],
   },
@@ -353,17 +355,17 @@ const ADAPTATIONS = [
     medium: 'film',
     links: [
       L('Black Swan', 'film', 'tonal_sibling', 'Mükemmellik saplantısı; sanatın karanlık bedeli.'),
+      L('Sound of Metal', 'film', 'tonal_sibling', 'Ritim, kimlik, kayıp — kulak ve ego sınavı.'),
       L("The Queen's Gambit", 'series', 'thematic_sibling', 'Dahi, disiplin ve yıkıcı hırs.'),
-      L('Born to Run', 'book', 'thematic_sibling', 'Tutku ve pratik; ustalaşmanın bedeni.'),
     ],
   },
   {
     titles: ['Severance', 'Kopuş'],
     medium: 'series',
     links: [
-      L('Eternal Sunshine of the Spotless Mind', 'film', 'thematic_sibling', 'Bellek bölünmesi; kimlik hangi tarafta.'),
-      L('The Prisoner', 'series', 'structure_sibling', 'Kapalı sistem, sorular, isimsiz kontrol.'),
-      L('Convenience Store Woman', 'book', 'tonal_sibling', 'Rutin, uyum ve tuhaf bir iç huzur.'),
+      L('The Truman Show', 'film', 'thematic_sibling', 'Hayatın bölünmesi; sahne mi, hapishane mi.'),
+      L('Eternal Sunshine of the Spotless Mind', 'film', 'tonal_sibling', 'Bellek bölünmesi; kimlik hangi tarafta.'),
+      L('Brave New World', 'book', 'utopia_dystopia_adjacent', 'Mutlu kölelik; iş ve benlik ayrılmış dünya.'),
     ],
   },
   {
