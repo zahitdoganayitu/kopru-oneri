@@ -40,6 +40,21 @@ function escapeHtml(s) {
     .replace(/"/g, '&quot;');
 }
 
+function syncBridge() {
+  const from = MEDIUM_TR[selected('sourceMedium')];
+  const to = MEDIUM_TR[selected('targetMedium')];
+  const bridge = $('#bridge');
+  if (!bridge) return;
+  bridge.querySelector('.bridge-from').textContent = from;
+  bridge.querySelector('.bridge-to').textContent = to;
+  bridge.classList.toggle('same', from === to);
+}
+
+document
+  .querySelectorAll('input[name="sourceMedium"], input[name="targetMedium"]')
+  .forEach((el) => el.addEventListener('change', syncBridge));
+syncBridge();
+
 let searchTimer;
 titleEl.addEventListener('input', () => {
   clearTimeout(searchTimer);
@@ -85,13 +100,13 @@ async function runRecommend() {
   const title = titleEl.value.trim();
   if (!title) {
     setStatus('Henüz bir şey yazmadın. Beğendiğin bir başlık yeter.');
-    resultsEl.innerHTML = '';
+    resultsEl.innerHTML = `<p class="empty">Boş köprü. Bir başlık yaz, karşıya geçelim.</p>`;
     return;
   }
 
   goBtn.disabled = true;
-  setStatus('Bakıyorum…');
-  resultsEl.innerHTML = '';
+  setStatus('Köprü aranıyor…');
+  resultsEl.innerHTML = `<div class="loading" aria-hidden="true"><span class="pulse"></span><span>İzler peşinde</span></div>`;
   suggestionsEl.hidden = true;
 
   try {
@@ -118,6 +133,7 @@ async function runRecommend() {
           ? 'Buna yakın bir şey bulamadım. Başlığı biraz değiştir.'
           : 'Şu an öneri gelmedi. Bir daha dene.',
       );
+      resultsEl.innerHTML = `<p class="empty">Bu tarafta kimse yok. Başka bir başlık dene.</p>`;
       return;
     }
 
@@ -126,19 +142,27 @@ async function runRecommend() {
       .map((r) => {
         const conf = CONF_TR[r.confidence] || 'Yakın';
         const match = MATCH_TR[r.match_type] || r.match_type;
-        return `<article class="card">
-          <div class="card-top">
-            <h2 class="card-title">${escapeHtml(r.title)}</h2>
-            <span class="badge">${MEDIUM_TR[r.medium] || r.medium}</span>
-            <span class="badge conf-${escapeHtml(r.confidence || 'yakin')}">${escapeHtml(conf)}</span>
+        const year = r.year ? `<span class="year">${escapeHtml(String(r.year))}</span>` : '';
+        const img = r.cover
+          ? `<img class="cover" src="${escapeHtml(r.cover)}" alt="" loading="lazy" width="68" height="102">`
+          : '';
+        return `<article class="rec">
+          ${img}
+          <div class="rec-body">
+            <p class="reason">${escapeHtml(r.reason || 'Bağ net değil ama yakın duruyor.')}</p>
+            <div class="rec-meta">
+              <h2 class="rec-title">${escapeHtml(r.title)}${year ? ` ${year}` : ''}</h2>
+              <span class="badge">${MEDIUM_TR[r.medium] || r.medium}</span>
+              <span class="badge match-label">${escapeHtml(match)}</span>
+              <span class="badge conf-${escapeHtml(r.confidence || 'yakin')}">${escapeHtml(conf)}</span>
+            </div>
           </div>
-          <p class="reason">${escapeHtml(r.reason || '')}</p>
-          <p class="match">${escapeHtml(match)}</p>
         </article>`;
       })
       .join('');
   } catch {
     setStatus('Şu an öneri gelmedi. Bir daha dene.');
+    resultsEl.innerHTML = `<p class="empty">Bu tarafta kimse yok. Başka bir başlık dene.</p>`;
   } finally {
     goBtn.disabled = false;
   }

@@ -33,7 +33,11 @@ export function normalizeTitle(s) {
 function titlesMatch(a, b) {
   const x = normalizeTitle(a);
   const y = normalizeTitle(b);
-  return !!(x && y && (x.includes(y) || y.includes(x)));
+  if (!x || !y) return false;
+  if (x === y) return true;
+  // short aliases (BB, ST…) only exact — avoid "gibberish".includes("bb")
+  if (x.length < 4 || y.length < 4) return false;
+  return x.includes(y) || y.includes(x);
 }
 
 /** @returns {{ title: string, medium: string, match_type: string, reason_tr: string }[]} */
@@ -164,14 +168,14 @@ const ADAPTATIONS = [
     links: [L('Arrival', 'film', 'adaptation', 'Öykünün perde hali; heptapod’lar ve anı.')],
   },
   {
-    titles: ['The Last of Us', 'TLOU'],
+    titles: ['The Last of Us'],
     medium: 'book',
     links: [
       L('The Last of Us', 'series', 'adaptation', 'Oyunun duygusu diziye taşındı; Joel ve Ellie yolu.'),
     ],
   },
   {
-    titles: ['The Last of Us', 'TLOU'],
+    titles: ['The Last of Us'],
     medium: 'series',
     links: [
       L('The Last of Us', 'book', 'adaptation', 'Dizi, oyunun hikâyesini ekrana taşıyor.'),
@@ -288,6 +292,96 @@ const ADAPTATIONS = [
       L('Dark City', 'film', 'tonal_sibling', 'Simüle dünya, uyanış, noir bilimkurgu.'),
       L('Neuromancer', 'book', 'creator_influence', 'Siberuzayın klasik romanı; Matrix’in köklerinden.'),
       L('Westworld', 'series', 'thematic_sibling', 'Simülasyon, özgür irade, uyanan bilinç.'),
+    ],
+  },
+  {
+    titles: ['Breaking Bad'],
+    medium: 'series',
+    links: [
+      L('Better Call Saul', 'series', 'same_universe', 'Aynı Albuquerque; Saul’un yolu geriye doğru açılıyor.'),
+      L('Ozark', 'series', 'thematic_sibling', 'Aile, suç ve yavaş zehirlenme — benzer gerilim.'),
+      L('No Country for Old Men', 'book', 'tonal_sibling', 'Kader, şiddet ve ahlaki boşluk; soğuk bir Amerika.'),
+    ],
+  },
+  {
+    titles: ['Stranger Things'],
+    medium: 'series',
+    links: [
+      L('IT', 'book', 'thematic_sibling', 'Küçük kasaba, çocuklar ve alttan gelen korku.'),
+      L('The Goonies', 'film', 'tonal_sibling', '80’ler macerası; dostluk ve tuhaf kapılar.'),
+      L('Dark', 'series', 'structure_sibling', 'Zaman düğümü, kasaba sırları; daha karanlık bir labirent.'),
+    ],
+  },
+  {
+    titles: ['Harry Potter', "Harry Potter and the Philosopher's Stone", 'Harry Potter ve Felsefe Taşı'],
+    medium: 'book',
+    links: [
+      L("Harry Potter and the Philosopher's Stone", 'film', 'adaptation', 'Büyülü dünyanın perde kapısı.'),
+      L('The Magicians', 'series', 'thematic_sibling', 'Büyü okulu, ama daha kırık ve yetişkin.'),
+      L('His Dark Materials', 'series', 'worldbuilding_kin', 'Paralel dünyalar, kader ve isyan.'),
+    ],
+  },
+  {
+    titles: ['1984', 'Nineteen Eighty-Four', 'Bin Dokuz Yüz Seksen Dört'],
+    medium: 'book',
+    links: [
+      L('Brave New World', 'book', 'utopia_dystopia_adjacent', 'Başka bir distopya; kontrolün tatlı yüzü.'),
+      L("The Handmaid's Tale", 'series', 'utopia_dystopia_adjacent', 'Beden, dil ve iktidar; yakın bir korku.'),
+      L('Brazil', 'film', 'tonal_sibling', 'Bürokratik kabus; absürt ve boğucu.'),
+    ],
+  },
+  {
+    titles: ['Sherlock', 'Sherlock Holmes'],
+    medium: 'series',
+    links: [
+      L('A Study in Scarlet', 'book', 'adaptation', 'Holmes’un yazılı kökü; ilk dava.'),
+      L('Elementary', 'series', 'thematic_sibling', 'Modern Holmes; başka bir şehir, aynı zihin.'),
+      L('Mindhunter', 'series', 'tonal_sibling', 'Zihin okuma, soğuk analiz, av ve avcı.'),
+    ],
+  },
+  {
+    titles: ['Parasite', 'Gisaengchung', 'Parazit'],
+    medium: 'film',
+    links: [
+      L('Snowpiercer', 'film', 'same_creator', 'Bong Joon-ho yine; sınıf, kapalı sistem, isyan.'),
+      L('The Platform', 'film', 'thematic_sibling', 'Dikey cehennem; kim yukarıda, kim aşağıda.'),
+      L('Squid Game', 'series', 'thematic_sibling', 'Yoksulluk, oyun ve acımasız merdiven.'),
+    ],
+  },
+  {
+    titles: ['Whiplash'],
+    medium: 'film',
+    links: [
+      L('Black Swan', 'film', 'tonal_sibling', 'Mükemmellik saplantısı; sanatın karanlık bedeli.'),
+      L("The Queen's Gambit", 'series', 'thematic_sibling', 'Dahi, disiplin ve yıkıcı hırs.'),
+      L('Born to Run', 'book', 'thematic_sibling', 'Tutku ve pratik; ustalaşmanın bedeni.'),
+    ],
+  },
+  {
+    titles: ['Severance', 'Kopuş'],
+    medium: 'series',
+    links: [
+      L('Eternal Sunshine of the Spotless Mind', 'film', 'thematic_sibling', 'Bellek bölünmesi; kimlik hangi tarafta.'),
+      L('The Prisoner', 'series', 'structure_sibling', 'Kapalı sistem, sorular, isimsiz kontrol.'),
+      L('Convenience Store Woman', 'book', 'tonal_sibling', 'Rutin, uyum ve tuhaf bir iç huzur.'),
+    ],
+  },
+  {
+    titles: ['The Bear'],
+    medium: 'series',
+    links: [
+      L('Kitchen Confidential', 'book', 'thematic_sibling', 'Mutfağın kaos hali; gerçek mutfak dili.'),
+      L('Chef', 'film', 'tonal_sibling', 'Yemek, aile ve yeniden başlama.'),
+      L('Boiling Point', 'film', 'tonal_sibling', 'Tek plan, baskı, mutfak yangını.'),
+    ],
+  },
+  {
+    titles: ['Mad Men'],
+    medium: 'series',
+    links: [
+      L('Revolutionary Road', 'book', 'tonal_sibling', 'Amerikan rüyasının çatlak yüzü.'),
+      L('The Apartment', 'film', 'tonal_sibling', 'Ofis, yalnızlık ve ahlak gri bölge.'),
+      L('Succession', 'series', 'thematic_sibling', 'İktidar, aile, performans; modern bir taht oyunu.'),
     ],
   },
 ];

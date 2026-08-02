@@ -190,7 +190,12 @@ export function createCatalog(env) {
         tmdb(`/${sourceType}/${tmdbId}/similar`),
         tmdb(`/${sourceType}/${tmdbId}`),
       ]);
+      const genreNames = (details?.genres || []).map((g) => g.name).filter(Boolean).slice(0, 2);
+      const toneHint = genreNames.length
+        ? `${genreNames.join(' / ')} çizgisinde; benzer tempo ve atmosfer.`
+        : 'Benzer tempo, gerilim ve atmosfer taşıyor.';
       for (const r of [...(rec?.results || []), ...(sim?.results || [])].slice(0, 12)) {
+        if ((r.vote_count != null && r.vote_count < 80) || !r.poster_path) continue;
         out.push({
           id: String(r.id),
           provider: 'tmdb',
@@ -199,11 +204,12 @@ export function createCatalog(env) {
           year: (r.release_date || r.first_air_date || '').slice(0, 4) || null,
           cover: r.poster_path ? `https://image.tmdb.org/t/p/w342${r.poster_path}` : null,
           match_type: 'thematic_sibling',
-          reason: 'Aynı katalogda yakın duran bir başlık; tema ve ton örtüşüyor.',
+          reason: toneHint,
         });
       }
       if (targetMedium === 'film' && details?.belongs_to_collection?.id) {
         const col = await tmdb(`/collection/${details.belongs_to_collection.id}`);
+        const colName = details.belongs_to_collection.name || 'seri';
         for (const p of col?.parts || []) {
           if (String(p.id) === String(tmdbId)) continue;
           out.unshift({
@@ -214,7 +220,7 @@ export function createCatalog(env) {
             year: (p.release_date || '').slice(0, 4) || null,
             cover: p.poster_path ? `https://image.tmdb.org/t/p/w342${p.poster_path}` : null,
             match_type: 'same_universe',
-            reason: 'Aynı film serisi / koleksiyon.',
+            reason: `${colName} evreninin devamı; aynı hikâye hattı.`,
           });
         }
       }
@@ -225,6 +231,7 @@ export function createCatalog(env) {
     const ctx = await getTmdbContext({ title, medium, id: tmdbId });
     const kid = (ctx?.keywordIds || []).slice(0, 4).join('|');
     if (!kid) return out;
+    const kwHint = (ctx?.keywords || []).slice(0, 2).join(', ');
     const data = await tmdb(`/discover/${targetType}`, {
       with_keywords: kid,
       sort_by: 'popularity.desc',
@@ -239,7 +246,9 @@ export function createCatalog(env) {
         year: (r.release_date || r.first_air_date || '').slice(0, 4) || null,
         cover: r.poster_path ? `https://image.tmdb.org/t/p/w342${r.poster_path}` : null,
         match_type: 'tonal_sibling',
-        reason: 'Ortak anahtar konular; film–dizi köprüsü.',
+        reason: kwHint
+          ? `Ortak damar: ${kwHint}. Ton ve dünya hissi yakın.`
+          : 'Ton ve dünya hissi yakın; birinden diğerine rahat geçilir.',
       });
     }
     return out;
@@ -259,8 +268,8 @@ export function createCatalog(env) {
           ...h,
           match_type: hard ? 'adaptation' : 'thematic_sibling',
           reason: hard
-            ? 'Kitabın ekran uyarlaması / aynı adlı yapım.'
-            : 'Kitap başlığına yakın bir ekran işi.',
+            ? 'Kitabın perde / dizi hali; aynı hikâye, başka biçim.'
+            : 'Kitabın ruhuna yakın bir ekran işi; tema örtüşüyor.',
         });
       }
       if (hits[0]) {
@@ -322,7 +331,7 @@ LIMIT 20`.trim();
         title: label,
         medium: targetMedium,
         match_type: 'adaptation',
-        reason: 'Wikidata üzerindeki uyarlama / türev bağı.',
+        reason: 'Kaynağın uyarlaması veya türevi; hikâye bağı net.',
         provider: 'wikidata',
       });
     }
@@ -379,7 +388,7 @@ LIMIT 20`.trim();
         out.push({
           ...b,
           match_type: 'adaptation',
-          reason: 'Aynı adlı / uyarlama kitabı.',
+          reason: 'Aynı adlı kitap; uyarlamanın yazılı hali.',
         });
       }
     } else {
@@ -406,7 +415,7 @@ LIMIT 20`.trim();
 
     const uniq = [...new Set(subjects)].slice(0, 4);
     for (const sub of uniq) {
-      await olBySubject(sub, skip, out, `Ortak konu: ${sub}.`);
+      await olBySubject(sub, skip, out, `${sub} üzerinden benzer bir dünya; okuması yakın hissettirir.`);
       if (out.length >= 8) break;
     }
     return out;

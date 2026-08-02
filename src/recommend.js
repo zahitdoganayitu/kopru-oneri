@@ -122,8 +122,26 @@ export async function recommend(input, deps = {}) {
     }
   }
 
-  results.sort((a, b) => b.score - a.score);
-  const sliced = results.slice(0, limit);
+  results.sort((a, b) => {
+    const soft = (x) =>
+      (SCORE[x.match_type] ?? 20) +
+      (x.cover ? 3 : 0) +
+      (x.year ? 1 : 0) +
+      (HARD.has(x.match_type) ? 5 : 0) -
+      (x.match_type === 'tonal_sibling' && x.provider === 'tmdb' ? 4 : 0);
+    return soft(b) - soft(a);
+  });
+
+  const softCap = 3;
+  let softN = 0;
+  const sliced = results
+    .filter((r) => {
+      if (r.match_type === 'tonal_sibling' || r.match_type === 'thematic_sibling') {
+        if (++softN > softCap) return false;
+      }
+      return true;
+    })
+    .slice(0, limit);
 
   if (!sliced.length) {
     return { results: [], error: 'not_found' };
