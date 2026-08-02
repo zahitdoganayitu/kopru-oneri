@@ -149,7 +149,7 @@ async function runRecommend() {
         return `<article class="rec">
           ${img}
           <div class="rec-body">
-            <p class="reason">${escapeHtml(r.reason || 'Bağ net değil ama yakın duruyor.')}</p>
+            <p class="reason"><span class="reason-label">Neden · </span>${escapeHtml(r.reason || 'Bağ net değil ama yakın duruyor.')}</p>
             <div class="rec-meta">
               <h2 class="rec-title">${escapeHtml(r.title)}${year ? ` ${year}` : ''}</h2>
               <span class="badge">${MEDIUM_TR[r.medium] || r.medium}</span>

@@ -61,12 +61,26 @@ export function createCatalog(env) {
     if (!tmdbKey) return null;
     const url = new URL(TMDB + path);
     url.searchParams.set('api_key', tmdbKey);
+    if (params.language == null) params.language = 'tr-TR';
     for (const [k, v] of Object.entries(params)) {
       if (v != null) url.searchParams.set(k, String(v));
     }
     const res = await fetch(url, { headers: { Accept: 'application/json' } });
     if (!res.ok) return null;
     return res.json();
+  }
+
+  /** Per-title short summary — never shared boilerplate across results. */
+  function summaryReason(sourceTitle, item) {
+    const ov = String(item.overview || '').trim().replace(/\s+/g, ' ');
+    if (ov.length > 28) {
+      let snip = ov.split(/(?<=[.!?…])\s+/)[0] || ov;
+      if (snip.length < 28) snip = ov;
+      if (snip.length > 155) snip = snip.slice(0, 152).replace(/\s+\S*$/, '') + '…';
+      return snip;
+    }
+    const name = item.title || item.name || 'Bu iş';
+    return `${sourceTitle} sevdiysen ${name} yakın durur — benzer tempo ve gerilim.`;
   }
 
   async function searchTmdb(query, medium) {
@@ -190,10 +204,6 @@ export function createCatalog(env) {
         tmdb(`/${sourceType}/${tmdbId}/similar`),
         tmdb(`/${sourceType}/${tmdbId}`),
       ]);
-      const genreNames = (details?.genres || []).map((g) => g.name).filter(Boolean).slice(0, 2);
-      const toneHint = genreNames.length
-        ? `${genreNames.join(' / ')} çizgisinde; benzer tempo ve atmosfer.`
-        : 'Benzer tempo, gerilim ve atmosfer taşıyor.';
       for (const r of [...(rec?.results || []), ...(sim?.results || [])].slice(0, 12)) {
         if ((r.vote_count != null && r.vote_count < 80) || !r.poster_path) continue;
         out.push({
@@ -204,7 +214,7 @@ export function createCatalog(env) {
           year: (r.release_date || r.first_air_date || '').slice(0, 4) || null,
           cover: r.poster_path ? `https://image.tmdb.org/t/p/w342${r.poster_path}` : null,
           match_type: 'thematic_sibling',
-          reason: toneHint,
+          reason: summaryReason(title, r),
         });
       }
       if (targetMedium === 'film' && details?.belongs_to_collection?.id) {
@@ -231,13 +241,13 @@ export function createCatalog(env) {
     const ctx = await getTmdbContext({ title, medium, id: tmdbId });
     const kid = (ctx?.keywordIds || []).slice(0, 4).join('|');
     if (!kid) return out;
-    const kwHint = (ctx?.keywords || []).slice(0, 2).join(', ');
     const data = await tmdb(`/discover/${targetType}`, {
       with_keywords: kid,
       sort_by: 'popularity.desc',
       include_adult: 'false',
     });
     for (const r of (data?.results || []).slice(0, 6)) {
+      if ((r.vote_count != null && r.vote_count < 80) || !r.poster_path) continue;
       out.push({
         id: String(r.id),
         provider: 'tmdb',
@@ -246,9 +256,7 @@ export function createCatalog(env) {
         year: (r.release_date || r.first_air_date || '').slice(0, 4) || null,
         cover: r.poster_path ? `https://image.tmdb.org/t/p/w342${r.poster_path}` : null,
         match_type: 'tonal_sibling',
-        reason: kwHint
-          ? `Ortak damar: ${kwHint}. Ton ve dünya hissi yakın.`
-          : 'Ton ve dünya hissi yakın; birinden diğerine rahat geçilir.',
+        reason: summaryReason(title, r),
       });
     }
     return out;
